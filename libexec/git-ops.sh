@@ -1,6 +1,7 @@
-#!/usr/bin/env -S -- bash -Eeu -O dotglob -O nullglob -O extglob -O failglob -O globstar
+#!/usr/bin/env -S -- bash -Eeuo pipefail -O inherit_errexit -O dotglob -O nullglob -O extglob -O failglob -O globstar
 
 set -o pipefail
+shopt -s inherit_errexit
 
 ACTION="$1"
 DEB="${0%/*}/../var/deb"
@@ -13,7 +14,7 @@ pull)
   else
     URI='git@github.com:ms-jpq/deb.git'
   fi
-  if ! [[ -d "$DEB" ]]; then
+  if ! [[ -d $DEB ]]; then
     git clone --depth=1 --jobs="$NPROCS" -- "$URI" "$DEB"
   fi
   env --chdir "$DEB" -- find . -not -path './.*' -delete
