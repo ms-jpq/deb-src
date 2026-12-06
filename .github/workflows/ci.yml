@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 ---
 on:
   push:
@@ -12,9 +13,10 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
+      DPKG_DEB_THREADS_MAX: "1"
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - env:
           CI_TOKEN: ${{ secrets.CI_TOKEN }}
